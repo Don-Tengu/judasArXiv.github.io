@@ -1,0 +1,17 @@
+# OS & Editor
+.DS_Store
+.obsidian/workspace*.json
+.obsidian/cache
+
+# Static site output & optional dependencies
+site/dist/
+site/node_modules/
+public-blog/dist/
+public-blog/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# Large binaries / copyrighted PDFs in raw/ (uncomment if you want to keep PDFs local-only)
+# raw/**/*.pdf

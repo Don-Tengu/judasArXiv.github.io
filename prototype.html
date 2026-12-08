@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Your Name</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --h:250;--bg:oklch(.94 .05 var(--h));--fg:oklch(.27 .14 var(--h));
+  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--text:"Newsreader",Georgia,serif;
+  --mute:color-mix(in oklch,var(--fg) 62%,transparent);--line:color-mix(in oklch,var(--fg) 20%,transparent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:oklch(.2 .07 var(--h));--fg:oklch(.93 .09 var(--h))}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:oklch(.2 .07 var(--h));--fg:oklch(.93 .09 var(--h))}
+html,body{height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;overflow:hidden;background:var(--bg);color:var(--fg);font:400 1.1rem/1.5 var(--text);transition:background-color 1s cubic-bezier(.4,0,.2,1),color 1s}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(42vmax at var(--mx,50%) var(--my,40%),color-mix(in oklch,var(--fg) 11%,transparent),transparent 65%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--fg);outline-offset:4px;border-radius:8px}
+.top,.bar{position:fixed;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;font-family:var(--display);padding:0 clamp(1rem,3vw,2.2rem)}
+.top{top:0;padding-top:calc(1.2rem + env(safe-area-inset-top,0px))}
+.bar{bottom:0;padding-bottom:calc(1.3rem + env(safe-area-inset-bottom,0px));gap:1rem}
+.name{font-weight:800;letter-spacing:-.01em;text-decoration:none}
+.pill{border:1px solid var(--line);border-radius:999px;padding:.3rem .9rem;font-size:.9rem;font-family:var(--display)}
+.pill:hover{background:var(--fg);color:var(--bg)}
+.top .r{display:flex;gap:.5rem}
+#close{display:none}.open #close{display:block}
+.stage{position:fixed;inset:0;display:grid;place-items:center;cursor:pointer;touch-action:pan-y}
+.word{grid-area:1/1;width:92vw;text-align:center;font:800 10vw/.86 var(--display);letter-spacing:-.045em;font-variation-settings:"opsz" 96;
+  transition:transform .9s cubic-bezier(.77,0,.18,1);transform-origin:50% 50%}
+.w{display:inline-block;white-space:nowrap}
+.l{display:inline-block;will-change:transform,opacity,filter}
+.word.in .l{animation:lin .95s cubic-bezier(.2,.85,.1,1) both;animation-delay:calc(var(--i)*26ms)}
+.word.out{pointer-events:none}.word.out .l{animation:lout .6s cubic-bezier(.6,0,.9,.4) both;animation-delay:calc(var(--i)*16ms)}
+@keyframes lin{from{opacity:0;transform:translate3d(calc(var(--d)*22vw),0,0) rotate(calc(var(--d)*9deg)) scaleY(.5);filter:blur(16px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes lout{to{opacity:0;transform:translate3d(calc(var(--d)*-22vw),0,0) rotate(calc(var(--d)*-9deg)) scaleY(.5);filter:blur(16px)}}
+.open .stage{cursor:default}
+.open .word:not(.out){transform:translateY(-36vh) scale(.25)}
+.panel{position:fixed;left:0;right:0;bottom:0;top:25vh;z-index:4;overflow:auto;opacity:0;transform:translateY(5vh);pointer-events:none;
+  padding:1rem clamp(1rem,3vw,2.2rem) calc(6rem + env(safe-area-inset-bottom,0px));transition:opacity .5s .25s,transform .7s .2s cubic-bezier(.2,.8,.2,1)}
+.open .panel{opacity:1;transform:none;pointer-events:auto}
+.inner{max-width:880px;margin:0 auto}
+.row{display:grid;grid-template-columns:7rem 1fr auto;gap:1rem;align-items:baseline;padding:1.3rem 0;border-top:1px solid var(--line);text-decoration:none;transition:padding .25s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row time{font-family:var(--display);font-size:.9rem;color:var(--mute)}
+.row h3{margin:0;font:600 clamp(1.3rem,3vw,2rem)/1.15 var(--display);letter-spacing:-.02em}
+.row p{margin:.3rem 0 0;color:var(--mute)}
+.row .also{font-family:var(--display);font-size:.8rem;color:var(--mute);margin-top:.4rem}
+.row .arr{font:600 1.5rem var(--display);transition:transform .25s}
+.row:hover{padding-left:.6rem}.row:hover .arr{transform:translate(4px,-4px)}
+.mid{text-align:center;font-family:var(--display);font-size:.85rem;color:var(--mute)}
+.mid p{margin:.5rem 0 0}
+.ticks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;max-width:60vw;margin:0 auto}
+.ticks button{width:14px;height:14px;padding:0;display:grid;place-items:center}
+.ticks i{display:block;height:3px;width:100%;border-radius:2px;background:var(--line);transition:width .4s,background .4s}
+.ticks button[aria-current="true"] i{width:26px;background:var(--fg)}.ticks button[aria-current="true"]{width:26px}
+.arrow{width:3rem;height:3rem;border:1px solid var(--line);border-radius:50%;font-size:1.2rem;display:grid;place-items:center;transition:background .2s,color .2s}
+.arrow:hover{background:var(--fg);color:var(--bg)}
+.empty .bar,.empty #close{display:none}
+.note{position:fixed;left:0;right:0;bottom:16vh;text-align:center;color:var(--mute);font-style:italic;font-size:1.3rem}
+@media(max-width:640px){.row{grid-template-columns:1fr}.row .arr{display:none}.mid .hint{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="top"><a class="name" href="#" id="site"></a><div class="r"><button class="pill" id="close">Close ✕</button><button class="pill" id="theme" aria-label="Switch theme">Theme</button></div></div>
+<main class="stage" id="stage" role="button" tabindex="0"></main>
+<section class="panel" id="panel" aria-label="Posts"></section>
+<footer class="bar" id="bar">
+  <button class="arrow" id="prev" aria-label="Previous topic">←</button>
+  <div class="mid"><div class="ticks" id="ticks"></div><p id="meta"></p></div>
+  <button class="arrow" id="next" aria-label="Next topic">→</button>
+</footer>
+
+<script>
+/* ============ YOUR CONTENT. Topics are free text on posts; nothing else names one. ============ */
+const SITE={name:"Your Name"};
+const POSTS=[
+ /* {date:"2027-01-12",title:"Post title",summary:"One-line summary.",topics:["Any topic","Another"],url:"/posts/slug"}, */
+];
+/* ============ end of editable part ============ */
+
+const $=s=>document.querySelector(s),root=document.documentElement;
+const stage=$("#stage"),panel=$("#panel"),ticks=$("#ticks"),meta=$("#meta");
+document.title=SITE.name;$("#site").textContent=SITE.name;
+const hueOf=n=>{let h=5381;for(const c of n)h=(h*33^c.charCodeAt(0))>>>0;return (h*137.508)%360|0};
+const fmt=d=>new Date(d).toLocaleDateString("en",{month:"short",day:"numeric",year:"numeric"});
+
+const map={};
+POSTS.forEach(p=>p.topics.forEach(n=>{(map[n]=map[n]||{name:n,hue:hueOf(n),posts:[],last:""}).posts.push(p)}));
+const T=Object.values(map).map(t=>(t.posts.sort((a,b)=>b.date.localeCompare(a.date)),t.last=t.posts[0].date,t)).sort((a,b)=>b.last.localeCompare(a.last));
+
+let i=0,isOpen=false;
+
+function mk(text,d){
+  const el=document.createElement("div");el.className="word in";el.style.setProperty("--d",d);let n=0;
+  text.split(/\s+/).filter(Boolean).forEach(w=>{
+    const s=document.createElement("span");s.className="w";
+    Array.from(w).forEach(ch=>{const l=document.createElement("span");l.className="l";l.textContent=ch;l.style.setProperty("--i",n++);s.append(l)});
+    el.append(s," ");
+  });
+  return el;
+}
+function fit(el){
+  let lo=16,hi=Math.min(innerWidth,innerHeight)*1.1+innerWidth*.3,maxH=innerHeight*.6;
+  for(let k=0;k<14;k++){const m=(lo+hi)/2;el.style.fontSize=m+"px";(el.scrollHeight>maxH||el.scrollWidth>el.clientWidth+1)?hi=m:lo=m}
+  el.style.fontSize=lo+"px";
+}
+function show(text,d){
+  stage.querySelectorAll(".word.out").forEach(e=>e.remove());
+  const old=stage.querySelector(".word:not(.out)"),el=mk(text,d);
+  stage.append(el);fit(el);
+  if(old){old.classList.remove("in");old.classList.add("out");old.style.setProperty("--d",d);setTimeout(()=>old.remove(),900)}
+}
+function renderPanel(){
+  const t=T[i];
+  panel.scrollTop=0;
+  panel.innerHTML='<div class="inner">'+t.posts.map(p=>{
+    const more=p.topics.filter(n=>n!==t.name);
+    return '<a class="row" href="'+(p.url||"#")+'"><time>'+fmt(p.date)+'</time><div><h3>'+p.title+'</h3><p>'+p.summary+'</p>'+
+      (more.length?'<div class="also">Also in '+more.join(" · ")+'</div>':"")+'</div><span class="arr">↗</span></a>';
+  }).join("")+'</div>';
+}
+function ui(){
+  const t=T[i],pad=n=>String(n).padStart(2,"0");
+  root.style.setProperty("--h",t.hue);
+  stage.setAttribute("aria-label","Open "+t.name);
+  [...ticks.children].forEach((b,k)=>b.setAttribute("aria-current",String(k===i)));
+  meta.innerHTML=pad(i+1)+" / "+pad(T.length)+" · "+t.posts.length+(t.posts.length===1?" post":" posts")+
+    '<span class="hint"> · '+(isOpen?"Esc to go back":"Click or press Enter to open")+'</span>';
+}
+function go(n,d){
+  if(!T.length)return;
+  i=(n+T.length)%T.length;ui();show(T[i].name,d);if(isOpen)renderPanel();
+}
+function setOpen(v){if(!T.length)return;isOpen=v;document.body.classList.toggle("open",v);if(v)renderPanel();ui()}
+
+if(!T.length){
+  document.body.classList.add("empty");root.style.setProperty("--h",hueOf(SITE.name));
+  stage.style.cursor="default";show(SITE.name,1);
+  const n=document.createElement("p");n.className="note";n.textContent="The first posts are on the way.";document.body.append(n);
+}else{
+  T.forEach((t,k)=>{const b=document.createElement("button");b.innerHTML="<i></i>";b.setAttribute("aria-label",t.name);b.onclick=()=>{if(k!==i)go(k,k>i?1:-1)};ticks.append(b)});
+  $("#prev").onclick=()=>go(i-1,-1);$("#next").onclick=()=>go(i+1,1);
+  $("#close").onclick=()=>setOpen(false);
+  let sx=0,moved=false;
+  stage.addEventListener("pointerdown",e=>{sx=e.clientX;moved=false});
+  stage.addEventListener("pointerup",e=>{const dx=e.clientX-sx;if(Math.abs(dx)>60){moved=true;go(i+(dx<0?1:-1),dx<0?1:-1)}});
+  stage.addEventListener("click",()=>{if(moved){moved=false;return}if(!isOpen)setOpen(true)});
+  addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight")go(i+1,1);
+    else if(e.key==="ArrowLeft")go(i-1,-1);
+    else if(e.key==="Escape"||e.key==="ArrowUp"&&isOpen&&panel.scrollTop===0)setOpen(false);
+    else if((e.key==="Enter"||e.key===" "||e.key==="ArrowDown")&&!isOpen&&!e.target.closest("a,#theme,.arrow,.ticks")){e.preventDefault();setOpen(true)}
+  });
+  ui();
+}
+addEventListener("resize",()=>stage.querySelectorAll(".word:not(.out)").forEach(fit));
+addEventListener("pointermove",e=>{root.style.setProperty("--mx",e.clientX+"px");root.style.setProperty("--my",e.clientY+"px")});
+$("#theme").onclick=()=>{const dark=matchMedia("(prefers-color-scheme:dark)").matches,cur=root.dataset.theme||(dark?"dark":"light");root.dataset.theme=cur==="dark"?"light":"dark"};
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{if(T.length)show(T[0].name,1)});
+if(T.length){ui();show(T[0].name,1)}
+</script>
+</body>
+</html>

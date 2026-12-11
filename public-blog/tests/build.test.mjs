@@ -3,6 +3,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { buildPublicBlog } from "../build.mjs";
 import {
   estimateReadingTime,
@@ -71,8 +72,9 @@ test("buildPublicBlog builds English UI with EN / zh-Hant article switching", ()
 
   fs.mkdirSync(postsDir, { recursive: true });
   fs.mkdirSync(srcDir, { recursive: true });
-  fs.copyFileSync(path.resolve("public-blog/src/styles.css"), path.join(srcDir, "styles.css"));
-  fs.copyFileSync(path.resolve("public-blog/src/app.js"), path.join(srcDir, "app.js"));
+  const realSrcDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../src");
+  fs.copyFileSync(path.join(realSrcDir, "styles.css"), path.join(srcDir, "styles.css"));
+  fs.copyFileSync(path.join(realSrcDir, "app.js"), path.join(srcDir, "app.js"));
 
   fs.writeFileSync(
     path.join(postsDir, "hello.zh-Hant.md"),
